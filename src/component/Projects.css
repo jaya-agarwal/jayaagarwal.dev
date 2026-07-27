@@ -1,0 +1,294 @@
+/* src/component/Projects.css */
+
+/* ── page ─────────────────────────────────────────────────────────────────── */
+.proj-page {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 60px 40px 0;
+}
+
+/* ── header ───────────────────────────────────────────────────────────────── */
+.proj-header {
+  margin-bottom: 64px;
+}
+
+.proj-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent, #a855f7);
+  border: 1px solid rgba(168, 85, 247, 0.28);
+  border-radius: 20px;
+  padding: 3px 14px;
+  margin-bottom: 20px;
+}
+
+.proj-h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 14px;
+  color: var(--text, #e4e4e7);
+}
+
+.proj-sub {
+  color: var(--text-muted, #71717a);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  max-width: 500px;
+}
+
+/* ── stack container ─────────────────────────────────────────────────────── */
+.proj-stack {
+  position: relative;
+}
+
+/* ── slot — tall so next card has room to scroll over ────────────────────── */
+.proj-slot {
+  position: relative;
+}
+
+/* ── the sticky card ─────────────────────────────────────────────────────── */
+.proj-card {
+  position: sticky;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 540px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  background: #111116;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 2px solid var(--accent, #a855f7);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,0.5),
+    0 40px 80px -20px rgba(0,0,0,0.7);
+  will-change: transform, opacity;
+}
+
+/* ── image column ─────────────────────────────────────────────────────────── */
+.proj-img-col {
+  display: flex;
+  flex-direction: column;
+  background: #09090b;
+  overflow: hidden;
+}
+
+.proj-img-main-wrap {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.proj-img-main {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.proj-card:hover .proj-img-main {
+  transform: scale(1.04);
+}
+
+.proj-img-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0,0,0,0.35) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.proj-img-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 108px;
+  gap: 1px;
+  background: rgba(255,255,255,0.06);
+  flex-shrink: 0;
+}
+
+.proj-img-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.75;
+  transition: opacity 0.25s;
+}
+.proj-img-thumb:hover {
+  opacity: 1;
+}
+
+/* ── info column ──────────────────────────────────────────────────────────── */
+.proj-info-col {
+  padding: 36px 40px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.proj-info-col::-webkit-scrollbar { display: none; }
+
+.proj-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.proj-cat {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent, #a855f7);
+}
+
+.proj-num {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 0.06em;
+}
+
+.proj-title {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #e4e4e7;
+  margin: 0;
+}
+
+.proj-desc {
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: #71717a;
+  margin: 0;
+}
+
+/* features list */
+.proj-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  margin: 0;
+}
+
+.proj-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: #a1a1aa;
+  line-height: 1.55;
+}
+
+.proj-feat-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent, #a855f7);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+/* tech badges */
+.proj-tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.proj-badge {
+  font-size: 0.7rem;
+  font-family: var(--font-mono, monospace);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 5px;
+  padding: 3px 10px;
+  color: #71717a;
+  transition: all 0.18s;
+}
+.proj-badge:hover {
+  background: rgba(168,85,247,0.1);
+  border-color: var(--accent, #a855f7);
+  color: var(--accent, #a855f7);
+}
+
+/* buttons */
+.proj-btns {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.proj-btn-live,
+.proj-btn-git {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.proj-btn-live {
+  background: var(--accent, #a855f7);
+  color: #fff;
+}
+.proj-btn-live:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(168,85,247,0.35);
+}
+
+.proj-btn-git {
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #a1a1aa;
+  background: transparent;
+}
+.proj-btn-git:hover {
+  border-color: rgba(6,182,212,0.5);
+  color: #06b6d4;
+  background: rgba(6,182,212,0.06);
+}
+
+/* ── mobile ───────────────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .proj-page { padding: 40px 20px 0; }
+
+  .proj-slot { height: auto !important; margin-bottom: 20px; }
+
+  .proj-card {
+    position: relative !important;
+    top: 0 !important;
+    height: auto;
+    grid-template-columns: 1fr;
+    border-radius: 14px;
+  }
+
+  .proj-img-main { min-height: 200px; height: 200px; }
+  .proj-img-strip { height: 80px; }
+  .proj-info-col { padding: 24px 20px 20px; }
+  .proj-title { font-size: 1.2rem; }
+}
